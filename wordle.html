@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/a90802ba30.js" crossorigin="anonymous"></script>
+    <title>Wordle Game</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0px;
+            color: white;
+        }
+
+        body {
+            background-color: white;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        input {
+            width: 70px;
+            height: 70px;
+            text-align: center;
+            margin: 10px;
+            color: black;
+            font-size: 2.1em;
+            border-radius: 10px;
+        }
+
+        #click {
+            margin-left: 320px;
+        }
+
+        #box {
+            width: 800px;
+            height: auto;
+            margin-left: 550px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 50px;
+            padding-top: 20px;
+            background-color: #70AD69;
+        }
+
+        #box-1 {
+            width: 480px;
+            height: auto;
+            margin-top: 123px;
+            background-color: white;
+            box-shadow: 5px 5px 18px grey;
+            position: absolute;
+            margin-left: 153px;
+        }
+
+        #loading {
+            margin-left: 720px;
+            margin-top: 400px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 20px;
+            margin-top: 20px;
+            font-size: 1.9em;
+            width: 150px;
+            height: 50px;
+            background-color: orange;
+            cursor: pointer;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        .key {
+            width: 55px;
+            height: 55px;
+            text-align: center;
+            color: black;
+            background-color: #D5D7DB;
+            border-radius: 10px;
+        }
+        #result-page{
+            display:none;
+        }
+        #result {
+            width:480px;
+            height:500px;
+            border:2px solid grey;
+            margin-left:700px;
+            z-index: 10;
+            position:absolute;
+            background-color:white;
+            top:94;
+            margin-top:250px;
+        }
+
+        .container-1 {
+            display: grid;
+            grid-template-columns: repeat(10, 70px);
+        }
+
+        .container-2 {
+            margin-top: 5px;
+            margin-left: 40px;
+            display: grid;
+            grid-template-columns: repeat(9, 70px);
+        }
+
+        .container-3 {
+            margin-top: 5px;
+            margin-left: 77px;
+            display: grid;
+            grid-template-columns: repeat(10, 70px);
+        }
+
+        p {
+            color: black;
+        }
+
+        #keyboard {
+            display: none;
+        }
+
+        #again {
+            background-color: orange;
+            margin-top: 100px;
+            width: 200px;
+        }
+
+        #enter {
+            width: 75px;
+            height: 55px;
+        }
+
+        #title {
+            display: none;
+        }
+
+        #title.target {
+            display: inline;
+            color: #70AD69;
+            font-size: 4.9em;
+        }
+
+        #head {
+            color: #70AD69;
+            font-size: 2.6em;
+            margin-top: 10px;
+        }
+        
+        .head {
+            color: #70AD69;
+            margin-top: 50px;
+            font-size: 3.3em;
+        }
+
+        #guess, #highScore,#score {
+            font-size: 2.4em;
+            margin-top: 20px;
+            color: white;
+            padding-left:10px;
+        }
+
+        #attempt {
+            font-size: 2.4em;
+            margin-top: 10px;
+            color: black;
+        }
+
+        i {
+            color: black;
+            background-color: #D5D7DB;
+        }
+
+        #score-box {
+            width: 266px;
+            position: absolute;
+            color: black;
+            margin-top: -643px;
+            margin-left: 997px;
+        }
+        .sco{
+                border: 1px solid #70AD69;
+    background-color: #70AD69;
+    border-radius: 20px;
+    color:white;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <center>
+            <div id="loading">
+                <div class="logo">
+                    <h1>W</h1>
+                </div>
+                <div class="logo">
+                    <h1>O</h1>
+                </div>
+                <div class="logo">
+                    <h1>R</h1>
+                </div>
+                <div class="logo">
+                    <h1>D</h1>
+                </div>
+                <div class="logo">
+                    <h1>L</h1>
+                </div>
+                <div class="logo">
+                    <h1>E</h1>
+                </div>
+            </div>
+            <button onclick="start()">start</button>
+        </center>
+    </div>
+    <div id="box">
+        <center>
+            <center>
+                <h1 id="title">Wordle Master</h1>
+            </center>
+            <div id="box-1">
+                <form>
+                </form>
+
+            </div>
+        </center>
+    </div>
+
+    <div id="keyboard">
+    </div>
+    <div id="result-page">
+        <center>
+                    <h1 class="head">Wordle Master</h1>
+                    <h1 id="head"></h1>
+                    <p id="guess"></p>
+                    <p id="attempt"></p>
+                    <button onclick="home()" id="home">home</button>
+                    <button onclick="again()" id="again">play again</button>
+                </center>
+            <!-- <img src="image/win.webp" id="win-img"> -->
+        </div>
+    </div>
+    <script src="wordle.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
